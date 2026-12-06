@@ -1,0 +1,6 @@
+{
+  "name": "FolioCraft — AI Resume, CV & Career Platform",
+  "description": "AI-powered Resume and CV Builder, Resume Analyzer, ATS Checker, Job Matcher, Cover Letter Generator, and Career Assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

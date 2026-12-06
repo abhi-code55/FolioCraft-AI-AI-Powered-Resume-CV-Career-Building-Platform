@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  @page {
+    size: portrait;
+    margin: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    overflow: visible !important;
+  }
+
+  /* Hide all navigation bars, app headers, sidebars, toolbars, modals, and interactive UI controls */
+  header:not(#printable-document header),
+  aside:not(#printable-document aside),
+  nav,
+  footer:not(#printable-document footer),
+  button,
+  input,
+  select,
+  textarea,
+  details,
+  [role="dialog"],
+  .no-print,
+  body:has(#printable-document) *:not(:has(#printable-document)):not(#printable-document):not(#printable-document *) {
+    display: none !important;
+  }
+
+  /* Unwrap layout/scroll/grid containers around the printable document */
+  body:has(#printable-document) *:has(#printable-document) {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  /* Fill the page cleanly while preserving internal document margins, grids, and colors */
+  #printable-document {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  #printable-document > .grid {
+    min-height: 0 !important;
+  }
+
+  #printable-document header:not(.no-print),
+  #printable-document aside:not(.no-print),
+  #printable-document main:not(.no-print) {
+    display: block !important;
+  }
+
+  #printable-document .grid:not(.no-print) {
+    display: grid !important;
+  }
+
+  #printable-document h1,
+  #printable-document h2,
+  #printable-document h3,
+  #printable-document h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  #printable-document li,
+  #printable-document section > div > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #printable-document p,
+  #printable-document li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Strictly enforce .no-print hiding across the entire DOM, including inside #printable-document */
+  .no-print,
+  .no-print *,
+  #printable-document .no-print,
+  #printable-document .no-print * {
+    display: none !important;
+  }
+}

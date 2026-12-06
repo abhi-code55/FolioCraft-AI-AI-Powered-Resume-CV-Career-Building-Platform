@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, preferences, and plan state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "plan": { "type": "string", "enum": ["free", "pro"] },
+        "targetRole": { "type": "string", "maxLength": 120 },
+        "experienceLevel": { "type": "string", "maxLength": 60 },
+        "aiConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "plan", "aiConsent", "createdAt", "updatedAt"]
+    },
+    "ResumeDocument": {
+      "title": "ResumeDocument",
+      "description": "Full structured resume or CV document owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "docType": { "type": "string", "enum": ["resume", "cv"] },
+        "cvCategory": { "type": "string", "maxLength": 80 },
+        "templateId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetJobTitle": { "type": "string", "maxLength": 160 },
+        "isTailored": { "type": "boolean" },
+        "parentResumeId": { "type": "string", "maxLength": 128 },
+        "personalInfo": { "type": "object" },
+        "summary": { "type": "string", "maxLength": 5000 },
+        "education": { "type": "array" },
+        "workExperience": { "type": "array" },
+        "internships": { "type": "array" },
+        "projects": { "type": "array" },
+        "skills": { "type": "array" },
+        "certifications": { "type": "array" },
+        "customSections": { "type": "array" },
+        "sectionOrder": { "type": "array" },
+        "themeConfig": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "docType", "templateId", "personalInfo", "summary", "education", "workExperience", "internships", "projects", "skills", "certifications", "customSections", "sectionOrder", "themeConfig", "createdAt", "updatedAt"]
+    },
+    "ResumeVersion": {
+      "title": "ResumeVersion",
+      "description": "Immutable point-in-time snapshot of a user resume or CV document.",
+      "type": "object",
+      "properties": {
+        "resumeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "versionNumber": { "type": "number" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "note": { "type": "string", "maxLength": 400 },
+        "snapshot": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resumeId", "userId", "versionNumber", "label", "snapshot", "createdAt"]
+    },
+    "CoverLetter": {
+      "title": "CoverLetter",
+      "description": "Job-specific cover letter generated or authored by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "jobTitle": { "type": "string", "maxLength": 160 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "hiringManager": { "type": "string", "maxLength": 120 },
+        "tone": { "type": "string", "maxLength": 60 },
+        "letterType": { "type": "string", "maxLength": 60 },
+        "content": { "type": "string", "maxLength": 20000 },
+        "resumeId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "jobTitle", "companyName", "tone", "letterType", "content", "createdAt", "updatedAt"]
+    },
+    "AnalysisReport": {
+      "title": "AnalysisReport",
+      "description": "Saved AI resume analysis, ATS audit, job match, or skill gap report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportType": { "type": "string", "enum": ["resume_analysis", "ats_check", "job_match", "skill_gap"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "targetRole": { "type": "string", "maxLength": 160 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "overallScore": { "type": "number" },
+        "reportData": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reportType", "title", "overallScore", "reportData", "createdAt"]
+    },
+    "InterviewSession": {
+      "title": "InterviewSession",
+      "description": "AI interview preparation session with questions and feedback.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "targetRole": { "type": "string", "maxLength": 160 },
+        "questions": { "type": "array" },
+        "averageScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "targetRole", "questions", "averageScore", "createdAt", "updatedAt"]
+    },
+    "CareerChat": {
+      "title": "CareerChat",
+      "description": "Conversational AI career assistant thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "messages": { "type": "array" },
+        "linkedResumeId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "messages", "createdAt", "updatedAt"]
+    },
+    "TemplateConfig": {
+      "title": "TemplateConfig",
+      "description": "Admin-managed custom or featured resume/CV template metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "docType": { "type": "string", "enum": ["resume", "cv", "both"] },
+        "isPremium": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "layout": { "type": "string", "maxLength": 60 },
+        "accentColor": { "type": "string", "maxLength": 30 },
+        "description": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "docType", "isPremium", "isActive", "layout", "accentColor", "description", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "User feedback and support request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["open", "in_review", "resolved"] },
+        "adminNote": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "subject", "category", "message", "status", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit and activity record for user document and AI events.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "resourceType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "resourceTitle": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "action", "resourceType", "resourceTitle", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative admin membership record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated by userId."
+    },
+    "/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/ResumeDocument" },
+      "description": "Resumes and CVs owned by authenticated users."
+    },
+    "/resumes/{resumeId}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/ResumeVersion" },
+      "description": "Point-in-time version snapshots owned by the parent resume owner."
+    },
+    "/coverLetters/{letterId}": {
+      "schema": { "$ref": "#/entities/CoverLetter" },
+      "description": "Cover letters owned by authenticated users."
+    },
+    "/analysisReports/{reportId}": {
+      "schema": { "$ref": "#/entities/AnalysisReport" },
+      "description": "Saved resume, ATS, job match, and skill gap analysis reports."
+    },
+    "/interviewSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/InterviewSession" },
+      "description": "AI interview preparation sessions owned by authenticated users."
+    },
+    "/careerChats/{chatId}": {
+      "schema": { "$ref": "#/entities/CareerChat" },
+      "description": "AI career assistant chat histories owned by authenticated users."
+    },
+    "/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/TemplateConfig" },
+      "description": "Platform resume and CV templates managed by admins."
+    },
+    "/supportFeedback/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "User support tickets and platform feedback."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "User activity and AI usage logs."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authoritative admin records."
+    }
+  }
+}
